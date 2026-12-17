@@ -1,0 +1,15 @@
+{
+  "hf_commit": "5d1fdba530d236fee3c63f03f10d64741dbdb955",
+  "hf_attribution": "Min Maxxxer / Tennis Odds Actor (CC BY 4.0)",
+  "hf_dataset": "https://huggingface.co/datasets/minmaxxxer/atp-wta-matches-with-odds",
+  "legacy_source": "https://www.tennis-data.co.uk/data.php",
+  "hf_opening_execution_verified": false,
+  "legacy_quote_time_verified": false,
+  "inputs": {
+    "hf/atp_matches_2025.csv": "82b03b659afa9ec80e65b526eac75e93840132884ec5228f7c9567dad3534c8d",
+    "hf/atp_matches_2026.csv": "93a39a0f55a37040971940a0a6e05521696f6f53196d6f93c48ec52f8d8f50d3",
+    "hf/wta_matches_2025.csv": "98ce634a7c605d9e1bda830a48d21babea49f48c7b7bba36064f7d8a9de250e8",
+    "hf/wta_matches_2026.csv": "106ac7c74ff1676a279e2f2c321e86ddb7fb95daa51b14d507b27c016b20d753",
+    "legacy_b365.csv.gz": "83dbb1d2c82c9a2f9828cf056750e639c73f5b57d72b1ac92df8ea6a05c0cdec"
+  }
+}

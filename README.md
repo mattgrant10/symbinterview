@@ -1,45 +1,36 @@
-# symbinterview
+# Tennis forecasting | Matthew Grant
 
-**Symbolic Machine Learning vs Deep Learning framework**
+How much should the first few service games change a forecast? The [hold study](studies/hold_backtest.py) compares two forecasts made just before the first point of each game. Updating the server and returner estimates from points already played improved log loss in each of three seasons. Once those updates were in place, knowing **how** the player broke serve added very little.
 
-This project provides an educational pipeline comparing traditional (black‑box) ML methods
-(Random Forest, XGBoost, Neural Network) against symbolic regression (PySR) on tennis match
-data. It covers data loading, feature engineering, model training, equation discovery, and
-side-by-side comparison.
+| Forecast | Scored events | Baseline log loss | With extra information |
+|---|---:|---:|---:|
+| [Hold, using points already played](studies/tables/hold.csv) | 43,027 | 0.537236 | 0.531751 |
+| [Hold immediately after a break, adding break type](studies/tables/postbreak.csv) | 9,852 | 0.521864 | 0.521848 |
+| [Match winner after a break, adding break type](studies/postbreak.py) | 9,599 | 0.464259 | 0.464307 |
+| [Next match, adding previous performance surprise](studies/carryover.py) | 4,109 | 0.593272 | 0.593379 |
 
-## Quickstart
+Lower log loss is better. Compare columns within a row. The first three rows cover Wimbledon and the US Open in 2022–24. The last uses ATP and WTA opening prices in 2026.
 
-Clone the repo and install dependencies:
+**[Methods, data sources and reproduction](studies/README.md)** · [Execution simulation](studies/exchange_replay.py) · [Timing scenarios](studies/tables/timing.csv) · [Commit history](https://github.com/mattgrant10/symbinterview/commits/refactor/cli-readme/)
 
-```bash
-conda env create -f environment.yml
-conda activate symbinterviews
-# Optional: if using Poetry
-poetry install
-poetry shell
+## Can the forecasts be traded?
+
+The only order book covers the 2021 US Open men's final. It gives 14,735 updates to test reconstruction, latency and partial fills. None of the 9,939 subsequent evaluation decisions has a verified executable quote. [Return on liability is therefore unavailable](studies/tables/execution.json). A sensitivity check varies clock alignment and commission for that single final.
+
+## Run the checks
+
+From the repository root with Python 3.11 or 3.12 in an isolated environment
+
+```sh
+cd studies
+python -m pip install -r requirements.txt
+python -m unittest discover -v
 ```
 
-Run the analysis (by default it looks for Data1_ATP_symbint in the repo root):
+The offline tests cover scoring rules, time cutoffs, price limits and order handling. Two additional tests compare forecasts before and after truncating a real match, once local inputs have been prepared.
 
-```bash
-python tennis_ml_comparison.py \
-    [--data-dir Data1_ATP_symbint] \
-    --start-year 2017 --end-year 2023 \
-    [--quiet | --debug]
-```
+## Earlier work
 
-## Directory structure
+The original [symbolic regression comparison](tennis_ml_comparison.py) and [notebook](symbolic_vs_deep_notebook.ipynb) are exploratory. The rank-based target can be inferred from winner and loser columns, and the script uses a random split. Its scores cannot measure pre-match forecasting skill. The chronological studies above run independently.
 
-```
-.
-├── Data1_ATP_symbint/         # raw Excel data by year
-├── environment.yml            # Conda environment spec
-├── pyproject.toml             # Poetry project spec
-├── tennis_ml_comparison.py    # core script with both pipeline and CLI
-├── symbolic_vs_deep_notebook.ipynb  # interactive exploration notebook
-└── discovered_equations.txt   # output file for PySR equations (generated)
-```
-
-## License
-
-Specify license here (e.g., MIT, Apache 2.0).
+Other projects on this account include [NBA player distributions](https://github.com/mattgrant10/nba_backtest) and [probability simulations](https://github.com/mattgrant10/prob-lab).

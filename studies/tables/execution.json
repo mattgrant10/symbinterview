@@ -1,0 +1,45 @@
+{
+  "evaluation_breaks": 9939,
+  "mapped_breaks": 0,
+  "eligible_quotes": 0,
+  "matched_comparison_games": 0,
+  "quote_status": {
+    "no_mapping": 9939
+  },
+  "policies": {
+    "baseline": {
+      "fills": 0,
+      "settled": 0,
+      "settled_liability": 0.0,
+      "net_pnl": null,
+      "return_on_liability": null,
+      "order_status": {}
+    },
+    "path": {
+      "fills": 0,
+      "settled": 0,
+      "settled_liability": 0.0,
+      "net_pnl": null,
+      "return_on_liability": null,
+      "order_status": {}
+    }
+  },
+  "price_reaction": [],
+  "evaluation_matches": 1506,
+  "price_markets_in_package": 1,
+  "price_book_rows": 29470,
+  "status": "NO_ELIGIBLE_QUOTE",
+  "sample": "test",
+  "commission": 0.02,
+  "net_ev_hurdle": 0.02,
+  "max_liability": 1.0,
+  "order_latency_ms": 500,
+  "max_quote_age_s": 2,
+  "max_wait_s": 15,
+  "input_sha256": {
+    "forecasts.csv.gz": "b90bc8450e8494c9b0bd70edd471152def47ad448f51296e77e0a5f083d4f77e",
+    "verified_clocks.csv": "d7d3fd045de8e4d4ae8fb68cde8c4dccd7d3754fa4eeaffd43d4a48400206972",
+    "book.csv.gz": "c57fa474b8c1be6b744a1242ce710842965f5e6bcf80efd435fff68bcdcee873",
+    "settlement.csv": "fdb06ce807f86ba60272d44718676ec44b60437ad375e5d35ede3a6d74cb7d33"
+  }
+}
