@@ -1,5 +1,9 @@
 # Tennis forecasting | Matthew Grant
 
+[Pre-match player strength](prematch/README.md) · [Set pricing](pricing/README.md) · [In-play studies](studies/README.md) · [Execution tests](studies/test_exchange_replay.py)
+
+## Does updating serve strength help?
+
 How much should the first few service games change a forecast? The [hold study](studies/hold_backtest.py) compares two forecasts made just before the first point of each game. Updating the server and returner estimates from points already played improved log loss in each of three seasons. Once those updates were in place, knowing **how** the player broke serve added very little.
 
 | Forecast | Scored events | Baseline log loss | With extra information |
@@ -13,6 +17,11 @@ Lower log loss is better. Compare columns within a row. The first three rows cov
 
 **[Methods, data sources and reproduction](studies/README.md)** · [Execution simulation](studies/exchange_replay.py) · [Timing scenarios](studies/tables/timing.csv) · [Commit history](https://github.com/mattgrant10/symbinterview/commits/refactor/cli-readme/)
 
+## Two ways to use game scores
+
+- **[Estimate player strength](prematch/README.md).** In the historical ATP comparison, game share improved on binary results but lagged market prices. A revised eligibility test addresses the risk of selecting players using future appearances.
+- **[Price a set](pricing/README.md).** A player holds 79% of service games and the opponent holds 64%. With the stronger server starting, the exact probability of a 6–2 set is 10.19%. Compare that calculation with 20,000 simulated paths.
+
 ## Can the forecasts be traded?
 
 The only order book covers the 2021 US Open men's final. It gives 14,735 updates to test reconstruction, latency and partial fills. None of the 9,939 subsequent evaluation decisions has a verified executable quote. [Return on liability is therefore unavailable](studies/tables/execution.json). A sensitivity check varies clock alignment and commission for that single final.
@@ -22,9 +31,8 @@ The only order book covers the 2021 US Open men's final. It gives 14,735 updates
 From the repository root with Python 3.11 or 3.12 in an isolated environment
 
 ```sh
-cd studies
-python -m pip install -r requirements.txt
-python -m unittest discover -v
+python -m pip install -r requirements-test.txt
+python -m pytest -q
 ```
 
 The offline tests cover scoring rules, time cutoffs, price limits and order handling. Two additional tests compare forecasts before and after truncating a real match, once local inputs have been prepared.

@@ -1,0 +1,2 @@
+-r studies/requirements.txt
+pytest>=8
